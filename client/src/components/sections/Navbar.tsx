@@ -3,7 +3,7 @@ import { useLocation, Link, useNavigate } from 'react-router-dom';
 import { Menu, X, Sun, Terminal, Globe, MessageSquare } from 'lucide-react';
 import { useScrollSpy } from '../../hooks/useScrollSpy';
 import { WhatsAppIcon } from '../ui';
-import { cn } from '../../lib/utils';
+import { cn, assetUrl } from '../../lib/utils';
 import { useLanguage } from '../../context/LanguageContext';
 
 interface NavbarProps {
@@ -18,7 +18,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
   const { t, language, toggleLanguage, data, isRTL } = useLanguage();
   const { PERSONAL_INFO } = data;
 
-  const isProjectsSubpage = location.pathname.startsWith('/projects');
+  // Basename-aware routing: when served at /portfolio/ (GitHub Pages),
+  // `location.pathname` still includes the basename prefix, so all shell
+  // checks below must account for it (in dev BASE_URL === '/').
+  const BASE_NAME = import.meta.env.BASE_URL.replace(/\/+$/, '') || '/';
+  const pathPrefix = BASE_NAME === '/' ? '' : BASE_NAME;
+
+  const isRoot = location.pathname === pathPrefix || location.pathname === `${pathPrefix}/`;
+  const isProjectsSubpage = location.pathname.startsWith(`${pathPrefix}/projects`);
 
   const HOME_NAV_LINKS = [
     { label: language === 'ar' ? 'الرئيسية' : 'Home', href: '#home', id: 'home' },
@@ -54,8 +61,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
   const handleNavClick = (href: string) => {
     setMobileMenuOpen(false);
     if (href.startsWith('#')) {
-      if (location.pathname !== '/') {
-        navigate('/' + href);
+      if (!isRoot) {
+        navigate(`${pathPrefix}${href}`);
         return;
       }
       const element = document.querySelector(href);
@@ -87,7 +94,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
         >
           <div className="w-9 h-9 rounded-lg overflow-hidden border border-border-strong group-hover:border-accent transition-colors bg-surface shrink-0 shadow-sm">
             <img
-              src="/assets/mohamed.jpg"
+              src={assetUrl('/assets/mohamed.jpg')}
               alt={PERSONAL_INFO.name}
               className="w-full h-full object-cover object-top"
             />
@@ -141,7 +148,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
                 }}
                 className={cn(
                   'transition-colors font-medium focus-ring rounded-sm',
-                  link.href === '/projects' && location.pathname === '/projects'
+                  link.href === '/projects' && location.pathname === `${pathPrefix}/projects`
                     ? 'text-accent border-b-2 border-accent pb-1'
                     : 'text-text-secondary hover:text-text-primary'
                 )}

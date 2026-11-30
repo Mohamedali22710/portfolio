@@ -1,8 +1,11 @@
+import { assetUrl } from '../lib/utils';
 import { Project, SkillCategory, ExperienceItem, StatItem, CapabilityItem } from '../types';
 
 /**
  * ARABIC DATA (النسخة العربية)
  * مصدر الحقيقة: السيرة الذاتية لـ محمد علي والمشاريع الواقعية المعتمدة.
+ *
+ * جميع مسارات الصور في `public/` تُعالَج عبر `assetUrl(...)` حتى تُحَلّ على `BASE_URL` الخاصة بـ Vite (مثلاً `/portfolio/` في GitHub Pages).
  */
 
 export const PERSONAL_INFO = {
@@ -89,12 +92,12 @@ export const PROJECTS: Project[] = [
     featured: true,
     order: 1,
     images: [
-      '/Image/project/MERSAL/1.png',
-      '/Image/project/MERSAL/2.png',
-      '/Image/project/MERSAL/3.png',
-      '/Image/project/MERSAL/4.png',
-      '/Image/project/MERSAL/5.png',
-      '/Image/project/MERSAL/6.png',
+      assetUrl('/Image/project/MERSAL/1.png'),
+      assetUrl('/Image/project/MERSAL/2.png'),
+      assetUrl('/Image/project/MERSAL/3.png'),
+      assetUrl('/Image/project/MERSAL/4.png'),
+      assetUrl('/Image/project/MERSAL/5.png'),
+      assetUrl('/Image/project/MERSAL/6.png'),
     ],
   },
   {
@@ -134,12 +137,12 @@ export const PROJECTS: Project[] = [
     featured: true,
     order: 2,
     images: [
-      '/Image/project/Insigto/1.png',
-      '/Image/project/Insigto/2.png',
-      '/Image/project/Insigto/3.png',
-      '/Image/project/Insigto/4.png',
-      '/Image/project/Insigto/5.jpeg',
-      '/Image/project/Insigto/6.jpeg',
+      assetUrl('/Image/project/Insigto/1.png'),
+      assetUrl('/Image/project/Insigto/2.png'),
+      assetUrl('/Image/project/Insigto/3.png'),
+      assetUrl('/Image/project/Insigto/4.png'),
+      assetUrl('/Image/project/Insigto/5.jpeg'),
+      assetUrl('/Image/project/Insigto/6.jpeg'),
     ],
   },
   {
@@ -244,7 +247,7 @@ export const PROJECTS: Project[] = [
     metrics: 'سلة تفاعلية // تصميم متجاوب // فلترة متعددة',
     featured: false,
     order: 5,
-    images: ['/Image/project/coffe store/Screenshot 2026-11-02 201059.png'],
+    images: [assetUrl('/Image/project/coffe store/Screenshot 2026-11-02 201059.png')],
   },
 ];
 

@@ -18,26 +18,27 @@ import { Navbar } from '../components/sections/Navbar';
 import { Footer } from '../components/sections/Footer';
 import { useLanguage } from '../context/LanguageContext';
 import { Project } from '../types';
+import { assetUrl } from '../lib/utils';
 
 const PROJECT_GALLERY_MAP: Record<string, string[]> = {
   'mersal-delivery': [
-    '/Image/project/MERSAL/1.png',
-    '/Image/project/MERSAL/2.png',
-    '/Image/project/MERSAL/3.png',
-    '/Image/project/MERSAL/4.png',
-    '/Image/project/MERSAL/5.png',
-    '/Image/project/MERSAL/6.png',
+    assetUrl('/Image/project/MERSAL/1.png'),
+    assetUrl('/Image/project/MERSAL/2.png'),
+    assetUrl('/Image/project/MERSAL/3.png'),
+    assetUrl('/Image/project/MERSAL/4.png'),
+    assetUrl('/Image/project/MERSAL/5.png'),
+    assetUrl('/Image/project/MERSAL/6.png'),
   ],
   'insighto': [
-    '/Image/project/Insigto/1.png',
-    '/Image/project/Insigto/2.png',
-    '/Image/project/Insigto/3.png',
-    '/Image/project/Insigto/4.png',
-    '/Image/project/Insigto/5.jpeg',
-    '/Image/project/Insigto/6.jpeg',
+    assetUrl('/Image/project/Insigto/1.png'),
+    assetUrl('/Image/project/Insigto/2.png'),
+    assetUrl('/Image/project/Insigto/3.png'),
+    assetUrl('/Image/project/Insigto/4.png'),
+    assetUrl('/Image/project/Insigto/5.jpeg'),
+    assetUrl('/Image/project/Insigto/6.jpeg'),
   ],
   'coffee-store': [
-    '/Image/project/coffe store/Screenshot 2026-11-02 201059.png',
+    assetUrl('/Image/project/coffe store/Screenshot 2026-11-02 201059.png'),
   ],
 };
 

@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowDownRight, Mail, Terminal, Database, Server, RefreshCw } from 'lucide-react';
 import { StatusPill, Button, GitHubIcon, LinkedInIcon, WhatsAppIcon } from '../ui';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { useLanguage } from '../../context/LanguageContext';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { assetUrl } from '../../lib/utils';
 
 interface HeroSectionProps {
   onOpenTerminal?: () => void;
@@ -17,8 +18,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenTerminal }) => {
   // Real photos state: allow toggling between ME1.jpg and ME2.jpg
   const [activePhotoIndex, setActivePhotoIndex] = useState<0 | 1>(0);
   const photos = [
-    { src: '/Image/me/ME1.jpg', label: 'ME-01', caption: 'Portrait 01' },
-    { src: '/Image/me/ME2.jpg', label: 'ME-02', caption: 'Portrait 02' },
+    { src: assetUrl('/Image/me/ME1.jpg'), label: 'ME-01', caption: 'Portrait 01' },
+    { src: assetUrl('/Image/me/ME2.jpg'), label: 'ME-02', caption: 'Portrait 02' },
   ];
 
   const scrollTo = (id: string) => {

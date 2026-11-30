@@ -1,8 +1,12 @@
+import { assetUrl } from '../lib/utils';
 import { Project, SkillCategory, ExperienceItem, StatItem, CapabilityItem } from '../types';
 
 /**
  * ENGLISH DATA
  * Source of truth: Mohamed Ali's CV and authentic project repositories.
+ *
+ * All `public/` image paths are resolved through `assetUrl(...)` so they
+ * resolve against Vite's `BASE_URL` (e.g. `/portfolio/` on GitHub Pages).
  */
 
 export const PERSONAL_INFO = {
@@ -89,12 +93,12 @@ export const PROJECTS: Project[] = [
     featured: true,
     order: 1,
     images: [
-      '/Image/project/MERSAL/1.png',
-      '/Image/project/MERSAL/2.png',
-      '/Image/project/MERSAL/3.png',
-      '/Image/project/MERSAL/4.png',
-      '/Image/project/MERSAL/5.png',
-      '/Image/project/MERSAL/6.png',
+      assetUrl('/Image/project/MERSAL/1.png'),
+      assetUrl('/Image/project/MERSAL/2.png'),
+      assetUrl('/Image/project/MERSAL/3.png'),
+      assetUrl('/Image/project/MERSAL/4.png'),
+      assetUrl('/Image/project/MERSAL/5.png'),
+      assetUrl('/Image/project/MERSAL/6.png'),
     ],
   },
   {
@@ -134,12 +138,12 @@ export const PROJECTS: Project[] = [
     featured: true,
     order: 2,
     images: [
-      '/Image/project/Insigto/1.png',
-      '/Image/project/Insigto/2.png',
-      '/Image/project/Insigto/3.png',
-      '/Image/project/Insigto/4.png',
-      '/Image/project/Insigto/5.jpeg',
-      '/Image/project/Insigto/6.jpeg',
+      assetUrl('/Image/project/Insigto/1.png'),
+      assetUrl('/Image/project/Insigto/2.png'),
+      assetUrl('/Image/project/Insigto/3.png'),
+      assetUrl('/Image/project/Insigto/4.png'),
+      assetUrl('/Image/project/Insigto/5.jpeg'),
+      assetUrl('/Image/project/Insigto/6.jpeg'),
     ],
   },
   {
@@ -244,7 +248,7 @@ export const PROJECTS: Project[] = [
     metrics: 'Dynamic Cart // Responsive UI // Multi-Filter Engine',
     featured: false,
     order: 5,
-    images: ['/Image/project/coffe store/Screenshot 2026-11-02 201059.png'],
+    images: [assetUrl('/Image/project/coffe store/Screenshot 2026-11-02 201059.png')],
   },
 ];
 

@@ -3,11 +3,12 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Code2 } from 'lucide-react';
 import { Project } from '../../types';
 import { useLanguage } from '../../context/LanguageContext';
+import { assetUrl } from '../../lib/utils';
 
 const PROJECT_IMAGE_MAP: Record<string, string> = {
-  'mersal-delivery': '/Image/project/MERSAL/Screenshot 2026-11-07 002749.png',
-  'insighto': '/Image/project/Insigto/WhatsApp Image 2026-06-10 at 2.25.40 PM.jpeg',
-  'coffee-store': '/Image/project/coffe store/Screenshot 2026-11-02 201059.png',
+  'mersal-delivery': assetUrl('/Image/project/MERSAL/Screenshot 2026-11-07 002749.png'),
+  'insighto': assetUrl('/Image/project/Insigto/WhatsApp Image 2026-06-10 at 2.25.40 PM.jpeg'),
+  'coffee-store': assetUrl('/Image/project/coffe store/Screenshot 2026-11-02 201059.png'),
 };
 
 interface ProjectCardProps {
